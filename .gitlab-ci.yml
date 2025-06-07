@@ -1,0 +1,10 @@
+# Mirrors the GitHub firmware build using the official ESP-IDF image.
+stages: [build]
+
+firmware-build:
+  stage: build
+  image: espressif/idf:v5.4.1
+  before_script:
+    - . "$IDF_PATH/export.sh"
+  script:
+    - idf.py build
